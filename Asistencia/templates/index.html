@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Asistencia</h1>
+        <form id="asistencia-form">
+            <label for="empleado">Empleado:</label>
+            <select id="empleado" name="empleado_id" required>
+                {% for empleado in empleados %}
+                <option value="{{ empleado.id }}">{{ empleado.nombre }} {{ empleado.apellido }} - {{ empleado.cargo }}</option>
+                {% endfor %}
+            </select>
+            <div class="botones">
+                <button type="button" id="entrada" class="btn-entrada">Marcar Entrada</button>
+                <button type="button" id="salida" class="btn-salida">Marcar Salida</button>
+            </div>
+        </form>
+        <div id="confirmacion" class="confirmacion" style="display:none;"></div>
+    <a href="/historial" class="link-historial">Ver Historial de Asistencia</a>
+    <a href="/logout" class="btn-logout">Cerrar sesión</a>
+    </div>
+    <script src="/static/main.js"></script>
+</body>
+</html>

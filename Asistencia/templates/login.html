@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Control de Asistencia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Iniciar Sesión</h1>
+        <form method="POST" action="/login" id="login-form">
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" required class="input-login">
+            <label for="clave">Clave:</label>
+            <input type="password" id="clave" name="clave" required class="input-login">
+            <button type="submit" class="btn-entrada" style="width:100%;margin-top:18px;">Entrar</button>
+        </form>
+    {% if error %}
+    <div class="confirmacion mostrar" style="background:#e57373; color:#fff; margin-top:16px;">{{ error }}</div>
+    {% endif %}
+    </div>
+</body>
+</html>
